@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERINGATAN SISTEM!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #000;
+            color: #ff0000;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: none;
+        }
+        
+        .warning-container {
+            text-align: center;
+            padding: 20px;
+            border: 3px solid #ff0000;
+            background-color: #000;
+            box-shadow: 0 0 30px #ff0000;
+            max-width: 90%;
+            animation: pulse 2s infinite;
+            position: relative;
+        }
+        
+        .warning-header {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #ff0000;
+        }
+        
+        .warning-text {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .countdown {
+            font-size: 3rem;
+            margin: 20px 0;
+            color: #ffff00;
+            text-shadow: 0 0 15px #ffff00;
+        }
+        
+        .scary-image {
+            max-width: 100%;
+            max-height: 300px;
+            margin: 20px auto;
+            display: none;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+        
+        .button-container {
+            margin-top: 20px;
+        }
+        
+        .fake-button {
+            background-color: #ff0000;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            margin: 0 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .fake-button:hover {
+            background-color: #ffff00;
+            color: #ff0000;
+        }
+        
+        .glitch {
+            position: relative;
+            animation: glitch 5s infinite;
+        }
+        
+        .error-message {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 0.8rem;
+            color: #00ff00;
+        }
+        
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 255, 0, 0.5);
+            animation: scan 3s linear infinite;
+            display: none;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 30px #ff0000; }
+            50% { box-shadow: 0 0 50px #ff0000; }
+            100% { box-shadow: 0 0 30px #ff0000; }
+        }
+        
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+        
+        @keyframes scan {
+            0% { top: 0%; }
+            100% { top: 100%; }
+        }
+        
+        .virus-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .virus {
+            position: absolute;
+            color: #ff0000;
+            font-size: 2rem;
+            animation: float 10s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .fullscreen-scary {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .fullscreen-image {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .closing-text {
+            color: #ff0000;
+            font-size: 2rem;
+            margin-top: 20px;
+            text-align: center;
+            text-shadow: 0 0 10px #ff0000;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-message">ERROR: SYSTEM_COMPROMISED</div>
+    <div class="scan-line"></div>
+    
+    <div class="warning-container">
+        <h1 class="warning-header glitch">⚠ PERINGATAN SISTEM! ⚠</h1>
+        <p class="warning-text">Virus terdeteksi di sistem komputer Anda!</p>
+        <p class="warning-text">Virus: Trojan.Win32.Generic!BT</p>
+        <p class="warning-text">File pribadi Anda sedang dienkripsi...</p>
+        <p class="warning-text">JANGAN MATIKAN KOMPUTER ANDA!</p>
+        
+        <div class="countdown" id="countdown">00:30</div>
+        
+        <img src="https://source.unsplash.com/random/400x300/?scary,ghost" alt="Gambar Seram" class="scary-image" id="scaryImage">
+        
+        <div class="button-container">
+            <button class="fake-button" onclick="showScaryImage()">HENTIKAN VIRUS</button>
+            <button class="fake-button" onclick="showFullscreenScary()">LAPORKAN MASALAH</button>
+        </div>
+    </div>
+    
+    <div class="virus-animation" id="virusAnimation"></div>
+    
+    <div class="fullscreen-scary" id="fullscreenScary">
+        <img src="https://source.unsplash.com/random/800x600/?horror,face" alt="Gambar Seram Fullscreen" class="fullscreen-image">
+        <p class="closing-text">KOMPUTER ANDA TELAH DIREBUT!</p>
+    </div>
+    
+    <audio id="scarySound" loop>
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-scary-ambience-492.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="jumpSound">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-horror-scream-2836.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Inisialisasi elemen
+        const countdownElement = document.getElementById('countdown');
+        const scaryImage = document.getElementById('scaryImage');
+        const virusAnimation = document.getElementById('virusAnimation');
+        const fullscreenScary = document.getElementById('fullscreenScary');
+        const scarySound = document.getElementById('scarySound');
+        const jumpSound = document.getElementById('jumpSound');
+        const scanLine = document.querySelector('.scan-line');
+        
+        // Variabel countdown
+        let timeLeft = 30;
+        
+        // Fungsi untuk memulai countdown
+        function startCountdown() {
+            const countdownInterval = setInterval(() => {
+                timeLeft--;
+                countdownElement.textContent = `00:${timeLeft < 10 ? '0' : ''}${timeLeft}`;
+                
+                // Efek khusus pada waktu tertentu
+                if (timeLeft === 25) {
+                    document.body.style.cursor = 'none';
+                    scanLine.style.display = 'block';
+                }
+                
+                if (timeLeft === 20) {
+                    createVirusAnimation();
+                }
+                
+                if (timeLeft === 15) {
+                    scaryImage.style.display = 'block';
+                    scarySound.play().catch(e => console.log("Autoplay diblokir, klik untuk memutar suara"));
+                }
+                
+                if (timeLeft === 10) {
+                    document.body.style.animation = 'glitch 0.5s infinite';
+                    setTimeout(() => {
+                        document.body.style.animation = '';
+                    }, 2000);
+                }
+                
+                if (timeLeft === 5) {
+                    jumpSound.play().catch(e => console.log("Autoplay diblokir, klik untuk memutar suara"));
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    showFullscreenScary();
+                }
+            }, 1000);
+        }
+        
+        // Fungsi untuk membuat animasi virus
+        function createVirusAnimation() {
+            const viruses = ['☠', '⚠', '⛔', '💀', '🦠', '☣'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const virus = document.createElement('div');
+                    virus.className = 'virus';
+                    virus.textContent = viruses[Math.floor(Math.random() * viruses.length)];
+                    virus.style.left = `${Math.random() * 100}%`;
+                    virus.style.animationDuration = `${5 + Math.random() * 10}s`;
+                    virusAnimation.appendChild(virus);
+                    
+                    // Hapus virus setelah animasi selesai
+                    setTimeout(() => {
+                        virus.remove();
+                    }, 15000);
+                }, i * 500);
+            }
+        }
+        
+        // Fungsi untuk menampilkan gambar seram
+        function showScaryImage() {
+            scaryImage.style.display = 'block';
+            jumpSound.play().catch(e => console.log("Autoplay diblokir, klik untuk memutar suara"));
+            
+            // Ganti gambar dengan yang baru
+            scaryImage.src = `https://source.unsplash.com/random/400x300/?scary,ghost&${Date.now()}`;
+        }
+        
+        // Fungsi untuk menampilkan gambar seram fullscreen
+        function showFullscreenScary() {
+            fullscreenScary.style.display = 'flex';
+            jumpSound.play().catch(e => console.log("Autoplay diblokir, klik untuk memutar suara"));
+            
+            // Ganti gambar dengan yang baru
+            const fullscreenImg = fullscreenScary.querySelector('.fullscreen-image');
+            fullscreenImg.src = `https://source.unsplash.com/random/800x600/?horror,face&${Date.now()}`;
+            
+            // Putar suara menakutkan
+            scarySound.play().catch(e => console.log("Autoplay diblokir, klik untuk memutar suara"));
+            
+            // Blokir klik kanan dan keyboard
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                e.preventDefault();
+                return false;
+            });
+        }
+        
+        // Mencegah pengguna keluar dengan mudah
+        window.addEventListener('beforeunload', function(e) {
+            e.preventDefault();
+            e.returnValue = '';
+        });
+        
+        // Memulai efek saat halaman dimuat
+        window.onload = function() {
+            startCountdown();
+            
+            // Coba putar suara (mungkin diblokir browser)
+            scarySound.volume = 0.5;
+            scarySound.play().catch(e => {
+                console.log("Autoplay diblokir, perlu interaksi pengguna");
+            });
+        };
+    </script>
+</body>
+</html>
